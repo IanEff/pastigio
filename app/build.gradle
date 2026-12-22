@@ -1,0 +1,24 @@
+plugins { id 'com.android.application' version '8.12.3' }
+
+android {
+  namespace = 'com.ianeff.wall'
+  compileSdk = 35
+  buildToolsVersion = '36.1.0'
+  defaultConfig {
+    applicationId = 'com.ianeff.wall'
+    minSdk = 23
+    targetSdk = 28
+    versionCode = 1
+    versionName = '1.0'
+  }
+  // Installed over ADB only, so the Mac's debug key is enough.
+  buildTypes { release { signingConfig = signingConfigs.debug } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+  packaging { jniLibs { useLegacyPackaging = true } }
+  lint { checkReleaseBuilds = false; abortOnError = false }
+}
+
+dependencies {
+  // 143 is the last Gecko that runs on Android 6.
+  implementation 'org.mozilla.geckoview:geckoview-armeabi-v7a:143.0.20251003115653'
+}

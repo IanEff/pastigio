@@ -1,0 +1,10 @@
+{
+  "manifest_version": 2,
+  "name": "Heap Wall login",
+  "version": "1.1",
+  "browser_specific_settings": { "gecko": { "id": "login@wall.ianeff.com" } },
+  "content_scripts": [
+    { "matches": ["https://grafana.k8s.cluster.recurse.com/login*"], "js": ["login.js"], "run_at": "document_end" }
+  ],
+  "permissions": ["nativeMessaging", "nativeMessagingFromContent", "geckoViewAddons"]
+}
